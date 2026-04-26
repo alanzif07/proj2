@@ -1,0 +1,128 @@
+//YOUSEF ALSHAHRANI
+//445801959
+
+import java.util.*;
+
+interface Gradable {
+    boolean isPassed();
+}
+
+abstract class Student implements Gradable {
+    private String name;
+    private double mark;
+
+    public Student(String name, double mark) {
+        this.name = name;
+        setMark(mark);
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getMark() {
+        return mark;
+    }
+
+    public void setMark(double mark) {
+        if (mark < 0 || mark > 100) {
+            throw new IllegalArgumentException("Mark must be between 0 and 100");
+        }
+        this.mark = mark;
+    }
+
+    public abstract boolean isPassed();
+}
+
+class UndergraduateStudent extends Student {
+
+    public UndergraduateStudent(String name, double mark) {
+        super(name, mark);
+    }
+
+    @Override
+    public boolean isPassed() {
+        return getMark() >= 60;
+    }
+}
+
+class GraduateStudent extends Student {
+
+    public GraduateStudent(String name, double mark) {
+        super(name, mark);
+    }
+
+    @Override
+    public boolean isPassed() {
+        return getMark() >= 80;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+        ArrayList<Student> students = new ArrayList<>();
+
+        while (true) {
+            System.out.println("\n1. Add Student");
+            System.out.println("2. View Students");
+            System.out.println("3. Update Student Mark");
+            System.out.println("4. Exit");
+            System.out.print("Choose: ");
+
+            int choice = input.nextInt();
+            input.nextLine();
+
+            try {
+                if (choice == 1) {
+                    System.out.print("Enter name: ");
+                    String name = input.nextLine();
+
+                    System.out.print("Enter mark: ");
+                    double mark = input.nextDouble();
+
+                    System.out.print("Type (1 = Undergraduate, 2 = Graduate): ");
+                    int type = input.nextInt();
+
+                    Student s;
+                    if (type == 1) {
+                        s = new UndergraduateStudent(name, mark);
+                    } else {
+                        s = new GraduateStudent(name, mark);
+                    }
+
+                    students.add(s);
+                    System.out.println("Student added successfully!");
+
+                } else if (choice == 2) {
+                    for (int i = 0; i < students.size(); i++) {
+                        Student s = students.get(i);
+                        System.out.println(i + ". " + s.getName() +
+                                " | Mark: " + s.getMark() +
+                                " | Passed: " + (s.isPassed() ? "Yes" : "No"));
+                    }
+
+                } else if (choice == 3) {
+                    System.out.print("Enter student index: ");
+                    int index = input.nextInt();
+
+                    System.out.print("Enter new mark: ");
+                    double newMark = input.nextDouble();
+
+                    students.get(index).setMark(newMark);
+                    System.out.println("Mark updated!");
+
+                } else if (choice == 4) {
+                    break;
+                }
+
+            } catch (Exception e) {
+                System.out.println("Error: " + e.getMessage());
+                input.nextLine();
+            }
+        }
+
+        input.close();
+    }
+}
